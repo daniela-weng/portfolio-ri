@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Daniela Weng · Regenstrief</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +60,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-snap-type: y mandatory; }
-body { background: var(--bg); color: var(--body); font: 400 var(--fs-body)/1.5 var(--text); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 400 var(--fs-body)/1.5 var(--text); -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
 img { max-width: 100%; display: block; }
 p, h1, h2, h3, ul, figure { margin: 0; }
@@ -2840,7 +2841,7 @@ HoloMosaic(document.querySelector('#fibers .hm-bg'), document.querySelector('#fi
     const L = leaves(s), H = sr.height, W = innerWidth;
     for (const { el, r } of L) {
       const top = r.top - sr.top, bot = r.bottom - sr.top;
-      if (bot > H - 6 || r.right > W - 6 || r.left < 4) return 'off:' + (el.textContent || el.alt || '').trim().slice(0, 18);
+      if (bot > H - Math.max(24, H * .05) || r.right > W - 6 || r.left < 4) return 'off:' + (el.textContent || el.alt || '').trim().slice(0, 18);
       if (pr && r.right > pr.left && r.left < pr.right && bot > pr.top - 6 && top < pr.bottom) return 'pager:' + (el.textContent || el.alt || '').trim().slice(0, 18) + '@' + Math.round(bot) + '/' + Math.round(pr.top) + ',' + Math.round(pr.left);
     }
     for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
